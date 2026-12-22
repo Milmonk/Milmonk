@@ -1,61 +1,190 @@
+## Hi, I'm Martin 👋
+
+<p>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/banner-dark.svg">
-  <img src="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/banner-light.svg" width="100%" alt="Martin Duračka. Machine learning, computer vision and robotics. Technical University of Košice, FEI.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/intro-dark.svg">
+  <img width="100%" src="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/intro-light.svg" alt="I work on robots that find their way, models that describe photos and apps that run in the cloud.">
 </picture>
+</p>
 
-I study at the Faculty of Electrical Engineering and Informatics of the Technical University of Košice. Most of my work is in machine learning, with a focus on computer vision and vision-language models. Alongside that I deploy applications to the cloud and work with robot simulation in ROS 2.
+I study at the Faculty of Electrical Engineering and Informatics of the Technical University of Košice. My projects fall into three areas:
 
-### Selected work
+| 🧠 Machine learning | 🤖 Robotics | 🌐 Web and cloud |
+| :-- | :-- | :-- |
+| Computer vision, language models and data mining | Navigation and mapping with cameras | Web applications, from the database to deployment |
+| [bp-flamingo](#-bp-flamingo)<br>[narrative-story-similarity](#-narrative-story-similarity)<br>[paysim-fraud-detection](#-paysim-fraud-detection) | [omni_nav360](#-omni_nav360) | [skydesk](#-skydesk)<br>[autocena](#-autocena) |
 
-#### [bp-flamingo](https://github.com/Milmonk/bp-flamingo)
+## Projects
+
+### 🤖 [omni_nav360](https://github.com/Milmonk/omni_nav360)
+
+**A robot that finds its way using only cameras** · team of two
+
+<p>
+<a href="https://github.com/Milmonk/omni_nav360">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/omninav-dark-still.webp">
+    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/omninav-light-still.webp">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/omninav-dark.webp">
+    <img width="100%" src="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/omninav-light.webp" alt="One run seen three ways: the map the robot builds, its 360 degree camera image with the detected floor edge, and the simulated room full of furniture.">
+  </picture>
+</a>
+</p>
+
+Four cameras are stitched into a 360° panorama. The robot finds the floor in it, builds a map and replans its path with A\* as it drives, with no LiDAR or depth sensor. The recording is sped up six times.
+
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/result-omninav-dark.svg">
+  <img src="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/result-omninav-light.svg" alt="🎯 40 of 40 runs reached the goal">
+</picture><br>
+The obstacles were random every time and the robot never hit one.
+</p>
+
+`ROS 2` `Gazebo` `Python` `OpenCV`
+
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/divider-dark.svg">
+  <img width="100%" src="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/divider-light.svg" alt="">
+</picture>
+</p>
+
+### 🦩 [bp-flamingo](https://github.com/Milmonk/bp-flamingo)
 
 <a href="https://github.com/Milmonk/bp-flamingo">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/fig-flamingo-dark.svg">
-    <img align="right" width="400" src="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/fig-flamingo-light.svg" alt="Figure 1. BLEU on Multi30K test 2016. German: 3.95 when generated in English and translated, 1.11 when generated directly. French: 5.67 translated, 2.25 direct.">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/flamingo-dark.svg">
+    <img align="right" width="380" src="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/flamingo-light.svg" alt="Share of 1,000 captions in the requested language. German: 63.7% when written directly, 99.8% via English. French: 82.8% directly, 98.8% via English.">
   </picture>
 </a>
 
-*Bachelor's thesis.* Multilingual image captioning with OpenFlamingo on Multi30K. It compares generating captions directly in German and French with generating them in English and translating with MarianMT.
+**Image captions in German and French** · bachelor's thesis
 
-Translation came out ahead on BLEU, chrF, METEOR and BERTScore, and raised target-language accuracy from 64–83% to over 99%. Inference ran on an HPC cluster through SLURM.
+OpenFlamingo describes photos from the Multi30K dataset. I compared two ways: asking for the caption directly in German or French, and writing it in English first and translating it with MarianMT. In the picture, every dot is one caption and red ones came out in the wrong language.
 
-<br clear="both">
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/result-flamingo-dark.svg">
+  <img src="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/result-flamingo-light.svg" alt="🎯 Translation won on all 4 metrics">
+</picture><br>
+BLEU, chrF, METEOR and BERTScore.
+</p>
 
-#### [autocena](https://github.com/Milmonk/autocena)
+`PyTorch` `Hugging Face` `SLURM` <br clear="both">
+
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/divider-dark.svg">
+  <img width="100%" src="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/divider-light.svg" alt="">
+</picture>
+</p>
+
+### 🛬 skydesk
+
+**Air traffic control for Košice Airport, with simulated traffic** · team of four · 🔒 private repository
+
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/skydesk-dark.svg">
+  <img width="100%" src="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/skydesk-light.svg" alt="Map of Košice Airport. An aircraft lands on runway 01 and taxies to its stand. Then the wind turns, snow starts and the next flight departs from runway 19.">
+</picture>
+</p>
+
+A system for running the airport: flights, stands, taxi routes and weather. We built it for an artificial intelligence course.
+
+👤 **My part:** the weather and how it changes operations, using the runway in both directions, the flight board and the deployment to Azure.
+
+`React` `NestJS` `FastAPI` `PostgreSQL` `MySQL` `Docker` `Azure`
+
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/divider-dark.svg">
+  <img width="100%" src="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/divider-light.svg" alt="">
+</picture>
+</p>
+
+### 📚 narrative-story-similarity
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/narrative-dark.svg">
+  <img align="left" width="380" src="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/narrative-light.svg" alt="Votes of five language model judges on 400 test stories, two rows per judge, with every wrong answer marked in red. The majority vote is right for 311 of 400.">
+</picture>
+
+**Finding stories with a similar plot, not just a similar topic** · team of three · 🔒 private repository
+
+Our solution to [SemEval-2026 Task 4](https://narrative-similarity-task.github.io). Five LLM judges pick which of two stories is closer to a reference. Each votes twice, in both orders, and the majority wins. Red is wrong.
+
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/result-narrative-dark.svg">
+  <img src="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/result-narrative-light.svg" alt="🎯 From 69.25% to 77.75% accuracy">
+</picture><br>
+The winner had 78.00%, but we ran ours after the competition.
+</p>
+
+`Python` `LLM` `NLP` <br clear="both">
+
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/divider-dark.svg">
+  <img width="100%" src="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/divider-light.svg" alt="">
+</picture>
+</p>
+
+### 🚗 [autocena](https://github.com/Milmonk/autocena)
 
 <a href="https://github.com/Milmonk/autocena">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/fig-autocena-dark.svg">
-    <img align="right" width="400" src="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/fig-autocena-light.svg" alt="Figure 2. AutoCena architecture. On Azure: React frontend on Blob Storage, FastAPI backend on App Service, PostgreSQL database and a daily alert job on Functions. Outside Azure: price model on AWS Lambda, chat through the Gemini API, email through SendGrid.">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/autocena-dark.svg">
+    <img align="right" width="380" src="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/autocena-light.svg" alt="A car park seen from above with 125 cars grouped by brand. Each car stands for 2,000 adverts in the data. Volkswagen has the most, followed by Mercedes-Benz, Audi, Opel and BMW.">
   </picture>
 </a>
 
-*Team project.* Web app that estimates the market price of a used car, built by a team of two for a cloud technologies course.
+**What is a used car worth?** · team of two
 
-I handled the production side: Azure deployment, CI/CD with GitHub Actions, the Gemini chat and email price alerts. The XGBoost price model was trained by my teammate.
+A web app that estimates the market price of a car from 250,000 real adverts. Each car in the picture stands for 2,000 of them.
 
-<br clear="both">
+👤 **My part:** Azure deployment, CI/CD with GitHub Actions, the Gemini chat and email price alerts. The price model was trained by my teammate.
 
-#### [MDMLP](https://github.com/Milmonk/MDMLP)
+`React` `FastAPI` `PostgreSQL` `Azure` `GitHub Actions` `XGBoost` <br clear="both">
 
-<a href="https://github.com/Milmonk/MDMLP">
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/divider-dark.svg">
+  <img width="100%" src="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/divider-light.svg" alt="">
+</picture>
+</p>
+
+### 💳 [paysim-fraud-detection](https://github.com/Milmonk/paysim-fraud-detection)
+
+**Looking for fraud in 6.4 million simulated payments** · team of two
+
+<p>
+<a href="https://github.com/Milmonk/paysim-fraud-detection">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/fig-mdmlp-dark.svg">
-    <img align="right" width="400" src="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/fig-mdmlp-light.svg" alt="Figure 3. MDMLP replication: 88.06% accuracy on CIFAR-10 with 0.57 million parameters, trained from scratch.">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/paysim-dark.svg">
+    <img width="100%" src="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/paysim-light.svg" alt="All 4,258 frauds in the test period as circles, by time and amount. The decision tree found most of the large withdrawals, but transfers only in the first hours of each simulated day.">
   </picture>
 </a>
+</p>
 
-*Paper replication.* PyTorch implementation of [*MDMLP: Image Classification from Scratch on Small Datasets with MLP*](https://arxiv.org/abs/2205.14477) (Lv et al., 2022), including the attention visualisation tool.
+Every circle is one fraud and its area is the amount. We compared three classifiers and always tested them on later payments than they were trained on. The selected decision tree catches large withdrawals, but transfers only in the first hours of each simulated day. So it finds few frauds, but the expensive ones:
 
-Trained from scratch, it reaches 88.06% accuracy on CIFAR-10 with 0.57M parameters.
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/result-paysim-dark.svg">
+  <img src="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/result-paysim-light.svg" alt="🎯 21% of the frauds, 51% of the money">
+</picture>
+</p>
 
-<br clear="both">
+`RapidMiner` `Python`
 
-### Tools
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/divider-dark.svg">
+  <img width="100%" src="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/divider-light.svg" alt="">
+</picture>
+</p>
 
-**Machine learning** &nbsp; `Python` `PyTorch` `Hugging Face` `scikit-learn` `NumPy` `OpenCV` `Jupyter`
-
-**Backend and cloud** &nbsp; `FastAPI` `PostgreSQL` `Azure` `GitHub Actions`
-
-**Robotics and environment** &nbsp; `ROS 2` `Gazebo` `Linux` `Git` `SLURM`
+<sub>The pictures are made from the projects' own data and recordings. The scripts are in [this repository](https://github.com/Milmonk/Milmonk/tree/main/scripts).</sub>
