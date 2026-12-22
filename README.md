@@ -9,10 +9,46 @@
 
 I study at the Faculty of Electrical Engineering and Informatics of the Technical University of Košice. My projects fall into three areas:
 
-| 🧠 Machine learning | 🤖 Robotics | 🌐 Web and cloud |
-| :-- | :-- | :-- |
-| Computer vision, language models and data mining | Navigation and mapping with cameras | Web applications, from the database to deployment |
-| [bp-flamingo](#-bp-flamingo)<br>[narrative-story-similarity](#-narrative-story-similarity)<br>[paysim-fraud-detection](#-paysim-fraud-detection) | [omni_nav360](#-omni_nav360) | [skydesk](#-skydesk)<br>[autocena](#-autocena) |
+<table>
+  <tr>
+    <td width="33%" align="center" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/area-learning-dark.svg">
+        <img width="260" src="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/area-learning-light.svg" alt="Machine learning">
+      </picture>
+      <br>
+      Computer vision, language models and data mining
+      <br><br>
+      🦩 <a href="#-bp-flamingo">bp-flamingo</a><br>
+      📚 <a href="#-narrative-story-similarity">narrative-story-similarity</a><br>
+      💳 <a href="#-paysim-fraud-detection">paysim-fraud-detection</a>
+      <br>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/area-robotics-dark.svg">
+        <img width="260" src="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/area-robotics-light.svg" alt="Robotics">
+      </picture>
+      <br>
+      Navigation and mapping with cameras
+      <br><br>
+      🤖 <a href="#-omni_nav360">omni_nav360</a>
+      <br>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/area-web-dark.svg">
+        <img width="260" src="https://raw.githubusercontent.com/Milmonk/Milmonk/main/assets/area-web-light.svg" alt="Web and cloud">
+      </picture>
+      <br>
+      Web applications, from the database to deployment
+      <br><br>
+      🛬 <a href="#-skydesk">skydesk</a><br>
+      🚗 <a href="#-autocena">autocena</a>
+      <br>
+    </td>
+  </tr>
+</table>
 
 ## Projects
 

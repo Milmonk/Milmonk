@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
-"""The moving words of the profile: the intro, the result lines and the dividers.
+"""The moving words of the profile: the intro, the three areas, the result lines and the dividers.
 
     python scripts/words.py
 
 Same packages as figures.py. Readers who switch animations off see the finished text.
 """
+import math
+import random
+import re
+
 import svgkit as kit
 from svgkit import n
 from figures import THEMES, W, mix, n4
@@ -139,6 +143,62 @@ def intro(t, F):
     return svg
 
 
+# ------------------------------------------------------------- three areas
+
+def learning(t):
+    """Points of two kinds; a boundary slides in between them until it separates them."""
+    rnd, line, out = random.Random(11), lambda x: 47 - 20 * math.sin((x - 60) / 28), []
+    while len(out) < 34:
+        x, y = rnd.uniform(44, 216), rnd.uniform(8, 82)
+        if abs(y - line(x)) > 9 and all(math.dist((x, y), q[:2]) > 11 for q in out):
+            out.append((x, y, y < line(x)))
+    curve = "M" + "L".join(f"{x} {n(line(x))}" for x in range(38, 223, 4))
+    dots = "".join(f'<circle cx="{n(x)}" cy="{n(y)}" r="3.6" fill="{t["rose"] if up else mix(t["page"], t["muted"], .55)}"/>' for x, y, up in out)
+    move = ('<animate attributeName="stroke-dashoffset" dur="9s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.9;1" '
+            'values="1.1;0;0;-1.1" keySplines=".4 0 .2 1;0 0 1 1;.4 0 .2 1"/>')
+    return dots + (f'<path d="{curve}" pathLength="1" fill="none" stroke="{t["ink"]}" stroke-width="2.4" stroke-linecap="round" '
+                   f'stroke-dasharray="1 1.2">{move}</path>')
+
+
+def robotics(t):
+    """The robot from above: four cameras that together see all the way round."""
+    cone = f'M0 0L{n(38 * math.cos(math.radians(-40)))} {n(38 * math.sin(math.radians(-40)))}A38 38 0 0 1 {n(38 * math.cos(math.radians(40)))} {n(38 * math.sin(math.radians(40)))}Z'
+    cones = "".join(f'<path d="{cone}" transform="rotate({a})" fill="{t["green"]}" opacity="{o}"/>' for a, o in ((0, .5), (90, .22), (180, .3), (270, .22)))
+    lenses = "".join(f'<circle cx="8.5" r="2.6" transform="rotate({a})" fill="{t["green"]}"/>' for a in (0, 90, 180, 270))
+    blocks = "".join(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4" fill="{t["faint"]}"/>'
+                     for x, y, w, h in ((44, 14, 26, 18), (58, 60, 22, 22), (188, 10, 22, 26), (180, 62, 34, 16)))
+    spin = '<animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="24s" repeatCount="indefinite"/>'
+    return (f'{blocks}<g transform="translate(130 45)"><circle r="38" fill="none" stroke="{t["green"]}" stroke-width="1.4" stroke-dasharray="1 5" '
+            f'stroke-linecap="round"/><g>{spin}{cones}<circle r="13" fill="{t["ink"]}"/>{lenses}</g></g>')
+
+
+def web(t):
+    """Database, server and browser, with data on its way to the reader."""
+    a, box = shade(t, "amber"), f'fill="{t["page"]}" stroke="{t["muted"]}" stroke-width="2"'
+    dots = "".join(f'<circle r="3.2" fill="{a}"><animateMotion dur="3.6s" begin="{n(-i * .9)}s" repeatCount="indefinite" path="M60 46H160"/></circle>' for i in range(4))
+    bars = "".join(f'<rect x="{x}" y="{70 - h}" width="8" height="{h}" rx="1.5" fill="{a}" opacity="{o}"/>'
+                   for x, h, o in ((168, 14, .55), (180, 24, .75), (192, 19, .65), (204, 32, 1)))
+    return (f'<path d="M60 46H160" stroke="{t["muted"]}" stroke-width="1.6" stroke-dasharray="1 5" stroke-linecap="round"/>{dots}'
+            f'<path d="M28 28V64C28 73 66 73 66 64V28" {box}/><ellipse cx="47" cy="28" rx="19" ry="6" {box}/>'
+            f'<path d="M28 46C28 54 66 54 66 46" fill="none" stroke="{t["muted"]}" stroke-width="2"/>'
+            f'<rect x="93" y="26" width="38" height="17" rx="3" {box}/><rect x="93" y="48" width="38" height="17" rx="3" {box}/>'
+            f'<circle cx="101" cy="34.5" r="2.4" fill="{a}"/><circle cx="101" cy="56.5" r="2.4" fill="{a}"/>'
+            f'<path d="M109 34.5H123M109 56.5H123" stroke="{t["faint"]}" stroke-width="3.4" stroke-linecap="round"/>'
+            f'<rect x="158" y="14" width="66" height="63" rx="5" {box}/><path d="M158 26H224" stroke="{t["muted"]}" stroke-width="2"/>'
+            f'<circle cx="165" cy="20" r="1.8" fill="{t["muted"]}"/><circle cx="171.5" cy="20" r="1.8" fill="{t["muted"]}"/>{bars}')
+
+
+def area(title, color, scene):
+    def build(t, F):
+        svg = kit.SVG(260, 122, title)
+        svg.css, moving = STILL, scene(t)
+        resting = re.sub(r"<circle[^>]*><animateMotion[^>]*/></circle>|<animate[^>]*/>", "", moving)
+        svg.add(f'<g class="move">{moving}</g><g class="still">{resting}</g>')
+        svg.text(F["bold"], title, 130, 114, 21, shade(t, color), anchor="middle")
+        return svg
+    return build
+
+
 # ------------------------------------------------------------ result lines
 
 def result(text, color):
@@ -180,7 +240,9 @@ def divider(t, F):
 def main():
     kit.fetch_fonts()
     faces = {"regular": kit.Face("r", "B612-Regular.ttf"), "bold": kit.Face("b", "B612-Bold.ttf")}
-    pictures = {"intro": intro, "divider": divider, **{name: result(*args) for name, args in RESULTS.items()}}
+    pictures = {"intro": intro, "divider": divider, "area-learning": area("Machine learning", "rose", learning),
+                "area-robotics": area("Robotics", "green", robotics), "area-web": area("Web and cloud", "amber", web),
+                **{name: result(*args) for name, args in RESULTS.items()}}
     for name, build in pictures.items():
         for theme, tokens in THEMES.items():
             target = kit.OUT_DIR / f"{name}-{theme}.svg"
